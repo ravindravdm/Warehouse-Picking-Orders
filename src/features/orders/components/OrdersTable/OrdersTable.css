@@ -1,0 +1,151 @@
+.orders-table-section {
+    padding: 0;
+    margin: 0;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.table-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 0;
+    color: rgba(33, 53, 71, 0.95);
+}
+
+.table-count {
+    font-size: 0.8125rem;
+    color: rgba(33, 53, 71, 0.7);
+    background: rgba(100, 108, 255, 0.12);
+    padding: 0.375rem 0.875rem;
+    border-radius: 16px;
+    font-weight: 600;
+}
+
+.table-container {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.orders-table thead {
+    background: #f5f7ff;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.orders-table th {
+    padding: 1rem;
+    text-align: left;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: rgba(33, 53, 71, 0.85);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid rgba(100, 108, 255, 0.2);
+}
+
+.orders-table tbody tr {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    transition: all 0.2s ease;
+}
+
+.orders-table tbody tr:hover {
+    background: #f8f9ff;
+}
+
+.orders-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.orders-table td {
+    padding: 1rem;
+    font-size: 0.9375rem;
+    color: rgba(33, 53, 71, 0.9);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem !important;
+    color: rgba(33, 53, 71, 0.5);
+    font-style: italic;
+}
+
+@media (prefers-color-scheme: light) {
+    .table-header {
+        border-bottom-color: rgba(0, 0, 0, 0.1);
+    }
+
+    .table-title {
+        color: rgba(33, 53, 71, 0.95);
+    }
+
+    .table-count {
+        color: rgba(33, 53, 71, 0.7);
+        background: rgba(100, 108, 255, 0.1);
+    }
+
+    .table-container {
+        border-color: rgba(0, 0, 0, 0.1);
+    }
+
+    .orders-table {
+        background: white;
+    }
+
+    .orders-table thead {
+        background: linear-gradient(135deg, rgba(100, 108, 255, 0.12), rgba(100, 108, 255, 0.06));
+    }
+
+    .orders-table th {
+        color: rgba(33, 53, 71, 0.95);
+        border-bottom-color: rgba(100, 108, 255, 0.2);
+    }
+
+    .orders-table tbody tr {
+        border-bottom-color: rgba(0, 0, 0, 0.05);
+    }
+
+    .orders-table tbody tr:hover {
+        background: rgba(100, 108, 255, 0.05);
+    }
+
+    .orders-table td {
+        color: rgba(33, 53, 71, 0.9);
+    }
+
+    .empty-state {
+        color: rgba(33, 53, 71, 0.5);
+    }
+}
+
+@media (max-width: 768px) {
+    .table-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .orders-table th,
+    .orders-table td {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.8125rem;
+    }
+
+    .hide-mobile {
+        display: none;
+    }
+}
