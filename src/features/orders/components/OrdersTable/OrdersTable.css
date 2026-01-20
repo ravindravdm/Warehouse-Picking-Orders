@@ -47,9 +47,20 @@
     z-index: 10;
 }
 
+.orders-table th,
+.orders-table td {
+    text-align: center;
+}
+
+.orders-table th:first-child,
+.orders-table td:first-child,
+.orders-table th:nth-child(2),
+.orders-table td:nth-child(2) {
+    text-align: left;
+}
+
 .orders-table th {
     padding: 1rem;
-    text-align: left;
     font-size: 0.8125rem;
     font-weight: 700;
     color: rgba(33, 53, 71, 0.85);
