@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom';
 import { render, screen, fireEvent } from '@testing-library/react';
-import OrderRow from './OrderRow';
-import type { Order } from '../../types/order';
+import OrderRow from '@features/orders/components/OrderRow/OrderRow';
+import type { Order } from '@features/orders/types/order';
 
 describe('OrderRow', () => {
   const mockOnUpdateStatus = jest.fn();

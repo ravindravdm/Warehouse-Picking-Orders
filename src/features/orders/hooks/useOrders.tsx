@@ -1,8 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
-import { mockOrders } from "../../../data/orders.mock"
-import type { Order, SortOptions, OrderStatus } from "../types/order";
-
-const PRIORITY_RANK: Record<string, number> = { HIGH: 3, MEDIUM: 2, LOW: 1 };
+import { mockOrders } from "@data/orders.mock"
+import type { Order, SortOptions, OrderStatus } from "@features/orders/types/order";
+import { PRIORITY_RANK } from "@features/orders/constants/constants";
 
 export const useOrders = () => {
     const [orders, setOrders] = useState<Order[]>(mockOrders);

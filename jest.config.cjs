@@ -8,6 +8,11 @@ module.exports = {
   moduleNameMapper: {
     '\\.(css|less|scss|sass)$': 'identity-obj-proxy',
     '^@/(.*)$': '<rootDir>/src/$1',
+    '^@components/(.*)$': '<rootDir>/src/components/$1',
+    '^@features/(.*)$': '<rootDir>/src/features/$1',
+    '^@assets/(.*)$': '<rootDir>/src/assets/$1',
+    '^@utils/(.*)$': '<rootDir>/src/utils/$1',
+    '^@data/(.*)$': '<rootDir>/src/data/$1',
   },
 
   // Setup files

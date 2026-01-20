@@ -1,5 +1,5 @@
-import OrderRow from '../OrderRow/OrderRow';
-import type { OrderTableProps, Order } from '../../types/order';
+import OrderRow from '@features/orders/components/OrderRow/OrderRow';
+import type { OrderTableProps, Order } from '@features/orders/types/order';
 import './OrdersTable.css';
 
 const OrdersTable = ({ orders, onUpdateStatus }: OrderTableProps) => {
@@ -18,6 +18,7 @@ const OrdersTable = ({ orders, onUpdateStatus }: OrderTableProps) => {
               <th>Priority</th>
               <th>Items</th>
               <th>Status</th>
+              <th>Status Update</th>
               <th className="hide-mobile">Created At</th>
             </tr>
           </thead>
@@ -28,7 +29,7 @@ const OrdersTable = ({ orders, onUpdateStatus }: OrderTableProps) => {
               ))
             ) : (
               <tr>
-                <td colSpan={6} className="empty-state">
+                <td colSpan={7} className="empty-state">
                   No orders found
                 </td>
               </tr>

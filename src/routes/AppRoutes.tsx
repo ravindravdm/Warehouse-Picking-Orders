@@ -1,7 +1,7 @@
 import { Routes, Route } from 'react-router-dom';
-import WelcomePage from '../pages/WelcomePage';
-import MainLayout from '../components/layout/main-layout/MainLayout';
-import OrdersPage from '../pages/OrdersPage/OrdersPage';
+import WelcomePage from '@/pages/WelcomePage';
+import MainLayout from '@/components/layout/MainLayout/MainLayout';
+import OrdersPage from '@/pages/OrdersPage/OrdersPage';
 
 const AppRoutes = () => {
     return (

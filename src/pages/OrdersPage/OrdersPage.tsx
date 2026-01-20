@@ -2,8 +2,8 @@ import {
     OrdersTable,
     SummaryPanel,
     FiltersPanel,
-} from '../../features/orders';
-import { useOrders } from '../../features/orders/hooks/useOrders';
+} from '@features/orders';
+import { useOrders } from '@features/orders/hooks/useOrders';
 import './OrdersPage.css';
 
 const OrdersPage = () => {

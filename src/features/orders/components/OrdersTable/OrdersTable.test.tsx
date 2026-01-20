@@ -1,10 +1,10 @@
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
-import OrdersTable from './OrdersTable';
-import { mockOrders } from '../../../../data/orders.mock';
+import OrdersTable from '@features/orders/components/OrdersTable/OrdersTable';
+import { mockOrders } from '@data/orders.mock';
 
 // Mock the OrderRow component
-jest.mock('../OrderRow/OrderRow', () => {
+jest.mock('@features/orders/components/OrderRow/OrderRow', () => {
   return function MockOrderRow({ order }: any) {
     return (
       <tr data-testid={`order-row-${order.id}`}>

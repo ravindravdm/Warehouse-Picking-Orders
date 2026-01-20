@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom';
 import { renderHook, act } from '@testing-library/react';
-import { useOrders } from './useOrders';
+import { useOrders } from '@features/orders/hooks/useOrders';
 
 describe('useOrders', () => {
   beforeAll(() => {

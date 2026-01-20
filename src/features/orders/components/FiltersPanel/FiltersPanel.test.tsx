@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom';
 import { render, screen, fireEvent } from '@testing-library/react';
-import FiltersPanel from './FiltersPanel';
-import type { OrderStatus, SortOptions } from '../../types/order';
+import FiltersPanel from '@features/orders/components/FiltersPanel/FiltersPanel';
+import type { OrderStatus, SortOptions } from '@features/orders/types/order';
 
 describe('FiltersPanel', () => {
   const mockOnOrderStatusChange = jest.fn();

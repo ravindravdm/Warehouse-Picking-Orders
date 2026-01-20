@@ -1,6 +1,6 @@
-import type { FilterPanelProps } from '../../types/order';
-import Select from '../../../../components/atoms/Select/Select';
-import type { SelectOption } from '../../../../components/atoms/Select/Select';
+import type { FilterPanelProps, SortOptions } from '@features/orders/types/order';
+import { ORDER_STATUS_OPTIONS, ORDER_STATUS_LABELS, SORT_OPTIONS } from '@features/orders/constants/constants';
+import Select from '@components/atoms/Select/Select';
 import './FiltersPanel.css';
 
 const FiltersPanel = ({
@@ -9,10 +9,6 @@ const FiltersPanel = ({
     onOrderStatusChange,
     onSortChange,
 }: FilterPanelProps) => {
-    const sortOptions: SelectOption[] = [
-        { value: 'PRIORITY', label: 'Priority ▼' },
-        { value: 'CREATED_AT', label: 'Created At ▼' }
-    ];
 
     return (
         <section className="filters-panel">
@@ -20,34 +16,16 @@ const FiltersPanel = ({
                 <div className="filter-group">
                     <label className="filter-label">Status Filter:</label>
                     <div className="filter-buttons">
-                        <button
-                            type="button"
-                            className={`btn btn-filter ${orderStatusFilter === 'ALL' ? 'active' : ''}`}
-                            onClick={() => onOrderStatusChange('ALL')}
-                        >
-                            All
-                        </button>
-                        <button
-                            type="button"
-                            className={`btn btn-filter ${orderStatusFilter === 'PENDING' ? 'active' : ''}`}
-                            onClick={() => onOrderStatusChange('PENDING')}
-                        >
-                            Pending
-                        </button>
-                        <button
-                            type="button"
-                            className={`btn btn-filter ${orderStatusFilter === 'PICKING' ? 'active' : ''}`}
-                            onClick={() => onOrderStatusChange('PICKING')}
-                        >
-                            Picking
-                        </button>
-                        <button
-                            type="button"
-                            className={`btn btn-filter ${orderStatusFilter === 'DONE' ? 'active' : ''}`}
-                            onClick={() => onOrderStatusChange('DONE')}
-                        >
-                            Done
-                        </button>
+                        {ORDER_STATUS_OPTIONS.map((status) => (
+                            <button
+                                key={status}
+                                type="button"
+                                className={`btn btn-filter ${orderStatusFilter === status ? 'active' : ''}`}
+                                onClick={() => onOrderStatusChange(status)}
+                            >
+                                {ORDER_STATUS_LABELS[status]}
+                            </button>
+                        ))}
                     </div>
                 </div>
 
@@ -56,8 +34,8 @@ const FiltersPanel = ({
                     <Select
                         id="sort-select"
                         value={sortBy}
-                        options={sortOptions}
-                        onChange={(value) => onSortChange(value as any)}
+                        options={SORT_OPTIONS}
+                        onChange={(value) => onSortChange(value as SortOptions)}
                     />
                 </div>
             </div>
