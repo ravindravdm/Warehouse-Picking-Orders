@@ -1,73 +1,115 @@
-# React + TypeScript + Vite
+# Warehouse Picking Queue
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React-based warehouse order management system for tracking and managing picking orders with real-time status updates.
 
-Currently, two official plugins are available:
+## Project Setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+# Clone the repository
+git clone https://github.com/ravindravdm/WarehousePickingOrders.git
 
-## React Compiler
+# Navigate to project directory
+cd WarehousePickingOrders
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+# Install dependencies
+npm install
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Start development server
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+After running the dev server, you will see a URL (for example: `http://localhost:5173`).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Open this URL in your browser. You will see a welcome message with a button. Click on the button to navigate to `http://localhost:5173/picking-orders`, or you can directly open `http://localhost:5173/picking-orders`.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Folder Structure
+
+```plaintext
+src/
+├── components/
+│   ├── atoms/
+│   │   └── Select/
+│   │       ├── Select.tsx
+│   │       ├── Select.css
+│   ├── molecules/
+│   │   └── SummaryCard/
+│   │       ├── SummaryCard.tsx
+│   │       └── SummaryCard.css
+│   └── layout/
+│       └── main-layout/
+│           ├── MainLayout.tsx
+│           └── MainLayout.css
+├── features/
+│   └── orders/
+│       ├── components/
+│       │   ├── FiltersPanel/
+│       │   │   ├── FiltersPanel.tsx
+│       │   │   ├── FiltersPanel.css
+│       │   │   └── FiltersPanel.test.tsx
+│       │   ├── OrderRow/
+│       │   │   ├── OrderRow.tsx
+│       │   │   ├── OrderRow.css
+│       │   │   └── OrderRow.test.tsx
+│       │   ├── OrdersTable/
+│       │   │   ├── OrdersTable.tsx
+│       │   │   ├── OrdersTable.css
+│       │   │   └── OrdersTable.test.tsx
+│       │   └── SummaryPanel/
+│       │       ├── SummaryPanel.tsx
+│       │       └── SummaryPanel.css
+│       ├── hooks/
+│       │   ├── useOrders.tsx
+│       │   └── useOrders.test.tsx
+│       ├── types/
+│       │   └── order.ts
+│       └── index.ts
+├── pages/
+│   ├── OrdersPage/
+│   │   ├── OrdersPage.tsx
+│   │   └── OrdersPage.css
+│   └── WelcomePage.tsx
+├── routes/
+│   └── AppRoutes.tsx
+├── data/
+│   └── orders.mock.ts
+├── App.tsx
+├── App.css
+├── main.tsx
+└── index.css
 ```
+
+## Testing
+
+This project uses **Jest** and **React Testing Library** for testing.
+
+```bash
+# Run all tests
+npm test
+
+# Run tests in watch mode
+npm run test:watch
+
+# Run tests with coverage
+npm run test:coverage
+
+# Run tests in verbose mode
+npm run test:verbose
+```
+
+## Architecture
+
+- **Atomic Design Pattern**: Components organized into atoms, molecules, and organisms
+- **Feature-based Structure**: Orders feature with its own components, hooks, and types
+- **TypeScript**: Fully typed for better developer experience
+- **CSS Modules**: Scoped styling for each component
+- **React Router**: Client-side routing for navigation
+- **Custom Hooks**: Reusable business logic with `useOrders` hook
+
+## Technologies Used
+
+- React 19
+- TypeScript
+- Vite
+- React Router
+- Jest
+- React Testing Library

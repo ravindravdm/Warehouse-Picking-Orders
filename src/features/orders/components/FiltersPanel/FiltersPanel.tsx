@@ -1,6 +1,6 @@
 import type { FilterPanelProps } from '../../types/order';
-import { Select } from '../../../../components/atoms';
-import type { SelectOption } from '../../../../components/atoms';
+import Select from '../../../../components/atoms/Select/Select';
+import type { SelectOption } from '../../../../components/atoms/Select/Select';
 import './FiltersPanel.css';
 
 const FiltersPanel = ({

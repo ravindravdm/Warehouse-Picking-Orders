@@ -10,7 +10,7 @@ const WelcomePage = () => {
                 className="welcome-button"
                 onClick={() => navigate('/picking-orders')}
             >
-                Warehouse Picking Queue
+                Warehouse Picking Orders
             </button>
         </div>
     );

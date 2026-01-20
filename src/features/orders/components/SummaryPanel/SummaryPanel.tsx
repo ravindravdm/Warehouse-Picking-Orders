@@ -1,5 +1,5 @@
 import type { OrdersSummary } from '../../types/order';
-import { SummaryCard } from '../../../../components/molecules';
+import SummaryCard from '../../../../components/molecules/SummaryCard/SummaryCard';
 import './SummaryPanel.css';
 
 interface SummaryPanelProps {
