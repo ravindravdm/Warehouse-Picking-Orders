@@ -36,7 +36,7 @@ src/
 │   │       ├── SummaryCard.tsx
 │   │       └── SummaryCard.css
 │   └── layout/
-│       └── main-layout/
+│       └── MainLayout/
 │           ├── MainLayout.tsx
 │           └── MainLayout.css
 ├── features/
@@ -63,6 +63,8 @@ src/
 │       ├── types/
 │       │   └── order.ts
 │       └── index.ts
+|       └── constants
+|           └── constants.ts
 ├── pages/
 │   ├── OrdersPage/
 │   │   ├── OrdersPage.tsx
